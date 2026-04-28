@@ -1,0 +1,2223 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SimplyZen — Productive & Mindful Living</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+  :root {
+    --bg-primary: #fffbf7;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f5f2ed;
+    --bg-card: #ffffff;
+    --text-primary: #2d2d2d;
+    --text-secondary: #666666;
+    --text-muted: #999999;
+    --accent: #7BA890;
+    --accent-hover: #6A9678;
+    --accent-light: rgba(123,168,144,0.1);
+    --accent-glow: rgba(123,168,144,0.15);
+    --green: #8BC34A;
+    --green-light: rgba(139,195,74,0.1);
+    --orange: #d4a574;
+    --orange-light: rgba(212,165,116,0.1);
+    --red: #c97070;
+    --red-light: rgba(201,112,112,0.1);
+    --purple: #9FBB8B;
+    --purple-light: rgba(159,187,139,0.1);
+    --border: rgba(0,0,0,0.06);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-theme="dark"] {
+    --bg-primary: #0f0f13;
+    --bg-secondary: #1a1a23;
+    --bg-tertiary: #22222e;
+    --bg-card: #1e1e2a;
+    --text-primary: #e8e8ed;
+    --text-secondary: #a0a0b0;
+    --text-muted: #6b6b80;
+    --accent: #4a6cf7;
+    --accent-hover: #3b5de7;
+    --border: rgba(255,255,255,0.08);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.3);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.4);
+    --accent-light: rgba(74,108,247,0.12);
+    --green: #22c55e;
+    --green-light: rgba(34,197,94,0.12);
+    --orange: #f59e0b;
+    --orange-light: rgba(245,158,11,0.12);
+    --red: #ef4444;
+    --red-light: rgba(239,68,68,0.12);
+    --purple: #8b5cf6;
+    --purple-light: rgba(139,92,246,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background var(--transition), color var(--transition);
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER / NAV ===== */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: background var(--transition), border var(--transition);
+  }
+
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+  }
+
+  .logo {
+    font-size: 1.35rem; font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .logo-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 16px; font-weight: 700;
+  }
+
+  /* Horizontal Tabs */
+  .nav-tabs {
+    display: flex; gap: 4px; list-style: none;
+    background: var(--bg-tertiary);
+    padding: 4px; border-radius: 12px;
+  }
+
+  .nav-tabs li a {
+    display: block; padding: 8px 18px;
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none; border-radius: 8px;
+    transition: all var(--transition); cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .nav-tabs li a.active,
+  .nav-tabs li a:hover {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(74,108,247,0.3);
+  }
+
+  .header-actions {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  /* Dark Mode Toggle */
+  .theme-toggle {
+    width: 48px; height: 28px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer; position: relative;
+    transition: background var(--transition);
+  }
+
+  .theme-toggle::after {
+    content: '☀️'; position: absolute;
+    top: 3px; left: 3px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    transition: transform var(--transition), background var(--transition);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  [data-theme="dark"] .theme-toggle::after {
+    content: '🌙';
+    transform: translateX(20px);
+  }
+
+  /* ===== TAB CONTENT ===== */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  main {
+    max-width: 1200px; margin: 0 auto;
+    padding: 96px 32px 60px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 60px 0 50px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 1rem; font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition);
+    box-shadow: 0 4px 15px rgba(74,108,247,0.3);
+    border: none; cursor: pointer;
+  }
+
+  .hero-cta:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(74,108,247,0.4);
+  }
+
+  /* ===== QUOTE BANNER ===== */
+  .quote-banner {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    margin: 40px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-banner::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #8b5cf6, var(--green));
+  }
+
+  .quote-banner blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .quote-banner cite {
+    font-family: 'Inter', sans-serif;
+    font-style: normal;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ===== SECTION STYLES ===== */
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-header h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+
+  .section-header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ===== APP CARDS ===== */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+
+  .app-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all var(--transition);
+  }
+
+  .app-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent);
+  }
+
+  .app-card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .app-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .app-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .app-card .tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .tag-free { background: var(--green-light); color: var(--green); }
+  .tag-freemium { background: var(--orange-light); color: var(--orange); }
+  .tag-builtin { background: var(--purple-light); color: var(--purple); }
+
+  /* ===== TECHNIQUES ===== */
+  .technique-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+
+  .technique-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex; gap: 18px;
+    transition: all var(--transition);
+  }
+
+  .technique-item:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+
+  .technique-num {
+    width: 40px; height: 40px; min-width: 40px;
+    border-radius: 10px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  .technique-item h3 {
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .technique-item p {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  /* ===== POMODORO TIMER ===== */
+  .pomo-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 48px;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pomo-container::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--orange), var(--green));
+  }
+
+  .pomo-modes {
+    display: flex; justify-content: center; gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .pomo-mode-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.85rem; font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .pomo-mode-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .pomo-display {
+    font-size: clamp(4rem, 10vw, 6rem);
+    font-weight: 900;
+    letter-spacing: -3px;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 32px;
+    background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .pomo-controls {
+    display: flex; justify-content: center; gap: 12px;
+  }
+
+  .pomo-btn {
+    padding: 12px 32px;
+    border-radius: 10px;
+    border: none;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .pomo-btn-start {
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(34,197,94,0.3);
+  }
+
+  .pomo-btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(34,197,94,0.4);
+  }
+
+  .pomo-btn-reset {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .pomo-btn-reset:hover {
+    background: var(--red-light);
+    color: var(--red);
+    border-color: var(--red);
+  }
+
+  .pomo-session-count {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* ===== SORT BUTTONS ===== */
+  .sort-btn {
+    padding: 5px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.78rem; font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .sort-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* ===== TASK INPUT GRID ===== */
+  .task-input-grid {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto auto;
+    gap: 10px;
+    margin-bottom: 24px;
+    align-items: center;
+  }
+
+  .task-input-grid input[type="text"] {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    transition: border var(--transition);
+    outline: none;
+  }
+
+  .task-input-grid input[type="text"]:focus,
+  .task-input-grid input[type="date"]:focus,
+  .task-input-grid input[type="time"]:focus {
+    border-color: var(--accent);
+  }
+
+  .task-input-grid select,
+  .task-input-grid input[type="date"],
+  .task-input-grid input[type="time"] {
+    padding: 12px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer; outline: none;
+  }
+
+  /* Task date/time display */
+  .task-due {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .task-due.overdue { color: var(--red); }
+  .task-due.today { color: var(--orange); font-weight: 600; }
+
+  @media (max-width: 768px) {
+    .task-input-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .task-input-grid input[type="text"] {
+      grid-column: 1 / -1;
+    }
+    .task-add-btn {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Cal day task dots */
+  .cal-day .task-dots {
+    display: flex; justify-content: center; gap: 2px;
+    position: absolute; bottom: 3px;
+    flex-wrap: wrap; max-width: 100%;
+    padding: 0 2px;
+  }
+  .task-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+  }
+  .task-dot-high { background: var(--red); }
+  .task-dot-med { background: var(--orange); }
+  .task-dot-low { background: var(--green); }
+
+  /* Calendar day detail list */
+  #calDayDetailList li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+
+  /* Calendar sync events */
+  .sync-event-item {
+    background: var(--accent-light);
+    border: 1px solid rgba(74,108,247,0.2);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .cal-day.has-sync-event {
+    border: 1px solid rgba(74,108,247,0.3);
+  }
+
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    margin-bottom: 50px;
+  
+
+  .task-container h3 {
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .task-input-row {
+    display: flex; gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .task-input-row input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    transition: border var(--transition);
+    outline: none;
+  }
+
+  .task-input-row input:focus {
+    border-color: var(--accent);
+  }
+
+  .task-input-row select {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer; outline: none;
+  }
+
+  .task-add-btn {
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-size: 0.9rem;
+  }
+
+  .task-add-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  .task-list {
+    list-style: none;
+  }
+
+  .task-list li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    transition: background var(--transition);
+    border: 1px solid transparent;
+  }
+
+  .task-list li:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border);
+  }
+
+  .task-check {
+    width: 22px; height: 22px; min-width: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: transparent;
+  }
+
+  .task-check.checked {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .task-text {
+    flex: 1;
+    font-size: 0.95rem;
+  }
+
+  .task-text.done {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .task-priority {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .priority-high { background: var(--red-light); color: var(--red); }
+  .priority-med { background: var(--orange-light); color: var(--orange); }
+  .priority-low { background: var(--green-light); color: var(--green); }
+
+  .task-delete {
+    background: none; border: none;
+    color: var(--text-muted);
+    cursor: pointer; font-size: 1.1rem;
+    transition: color var(--transition);
+    padding: 4px;
+  }
+
+  .task-delete:hover { color: var(--red); }
+
+  /* ===== JOURNAL ===== */
+  .journal-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    margin-bottom: 50px;
+  }
+
+  .journal-container h3 {
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .journal-subtitle {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+  }
+
+  .journal-date {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .journal-prompts {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .journal-prompt-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.8rem; font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+
+  .journal-prompt-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .journal-textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 18px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    transition: border var(--transition);
+  }
+
+  .journal-textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .journal-mood {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 16px;
+  }
+
+  .journal-mood span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .mood-btn {
+    font-size: 1.4rem;
+    background: none; border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 8px;
+    transition: all var(--transition);
+    opacity: 0.5;
+  }
+
+  .mood-btn:hover, .mood-btn.selected {
+    opacity: 1;
+    transform: scale(1.2);
+    background: var(--bg-tertiary);
+  }
+
+  .journal-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 16px;
+  }
+
+  .journal-save-btn {
+    padding: 10px 28px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-size: 0.9rem;
+  }
+
+  .journal-save-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  .journal-char-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .journal-entries {
+    margin-top: 28px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  .journal-entries h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+  }
+
+  .journal-entry-card {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .journal-entry-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .journal-entry-date {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .journal-entry-mood {
+    font-size: 1.1rem;
+  }
+
+  .journal-entry-text {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .journal-entry-delete {
+    background: none; border: none;
+    color: var(--text-muted);
+    cursor: pointer; font-size: 0.8rem;
+    margin-top: 8px;
+    transition: color var(--transition);
+  }
+
+  .journal-entry-delete:hover { color: var(--red); }
+
+  /* ===== CALENDAR ===== */
+  .calendar-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    margin-bottom: 50px;
+  }
+
+  .calendar-container h3 {
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .cal-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .cal-nav-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+
+  .cal-nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .cal-month-year {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  .cal-day-header {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+    color: var(--text-secondary);
+    position: relative;
+  }
+
+  .cal-day:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .cal-day.today {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .cal-day.other-month {
+    color: var(--text-muted);
+    opacity: 0.4;
+  }
+
+  .cal-day.has-event::after {
+    content: '';
+    position: absolute; bottom: 4px;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .cal-day.today.has-event::after {
+    background: #fff;
+  }
+
+  /* ===== TIPS SECTION ===== */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 50px;
+  }
+
+  .tip-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all var(--transition);
+  }
+
+  .tip-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .tip-card h3 {
+    font-size: 1rem; font-weight: 700;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .tip-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter {
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    border-radius: var(--radius);
+    padding: 56px 48px;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .newsletter::before {
+    content: '';
+    position: absolute; top: -50%; right: -20%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .newsletter::after {
+    content: '';
+    position: absolute; bottom: -40%; left: -15%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .newsletter h2 {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+
+  .newsletter p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1rem;
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+  }
+
+  .newsletter-form {
+    display: flex; gap: 10px;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    border: none;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    background: rgba(255,255,255,0.95);
+    color: #1a1a1a;
+  }
+
+  .newsletter-form input::placeholder {
+    color: #999;
+  }
+
+  .newsletter-form button {
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: #1a1a1a;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+
+  .newsletter-form button:hover {
+    background: #333;
+    transform: translateY(-1px);
+  }
+
+  .newsletter-success {
+    display: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative; z-index: 1;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 40px 32px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  footer .footer-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    max-width: 500px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  /* ===== MOBILE HAMBURGER ===== */
+  .mobile-menu-btn {
+    display: none;
+    width: 36px; height: 36px;
+    border: none; background: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center; align-items: center; gap: 5px;
+  }
+
+  .mobile-menu-btn span {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: all var(--transition);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .header-inner { padding: 0 20px; }
+
+    .nav-tabs {
+      display: none;
+      position: absolute;
+      top: 64px; left: 16px; right: 16px;
+      flex-direction: column;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+    }
+
+    .nav-tabs.open { display: flex; }
+
+    .mobile-menu-btn { display: flex; }
+
+    main { padding: 80px 16px 40px; }
+
+    .hero { padding: 40px 0 30px; }
+
+    .pomo-container { padding: 32px 20px; }
+
+    .newsletter { padding: 40px 24px; }
+
+    .newsletter-form { flex-direction: column; }
+
+    .task-input-row { flex-direction: column; }
+
+    .app-grid, .technique-list, .tips-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .quote-banner { padding: 28px 24px; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  /* Notification Toast */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 24px;
+    box-shadow: var(--shadow-lg);
+    font-size: 0.9rem;
+    font-weight: 500;
+    z-index: 9999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Streak counter */
+  .streak-bar {
+    display: flex; align-items: center; justify-content: center; gap: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+
+  .streak-item {
+    text-align: center;
+  }
+
+  .streak-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .streak-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  .streak-divider {
+    width: 1px; height: 40px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">SZ</div>
+      SimplyZen
+    </div>
+    <ul class="nav-tabs" id="navTabs">
+      <li><a href="#" class="active" data-tab="home">Home</a></li>
+      <li><a href="#" data-tab="tips">Tips & Apps</a></li>
+      <li><a href="#" data-tab="timer">Pomodoro</a></li>
+      <li><a href="#" data-tab="tasks">Tasks</a></li>
+      <li><a href="#" data-tab="journal">Journal</a></li>
+    </ul>
+    <div class="header-actions">
+      <div class="theme-toggle" id="themeToggle" title="Toggle dark mode"></div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== HOME TAB ==================== -->
+  <div class="tab-content active" id="tab-home">
+    <div class="hero fade-in">
+      <div class="hero-badge">✦ Productivity Meets Mindfulness</div>
+      <h1>Work Smarter.<br><span>Live Better.</span></h1>
+      <p>SimplyZen is our alternative to Kaizen — it brings together the best productivity tools and mindfulness techniques so you can get things done <i>WITHOUT</i> burning out.</p>
+      <button class="hero-cta" onclick="switchTab('tips')">Explore →</button>
+    </div>
+
+    <div class="quote-banner fade-in">
+      <blockquote>"Small daily improvements over time lead to stunning results."</blockquote>
+      <cite>— Robin Sharma <i>(The Monk Who Sold His Ferrari)</i></cite>
+    </div>
+
+    <div class="streak-bar fade-in">
+      <div class="streak-item">
+        <div class="streak-num" id="statSessions">0</div>
+        <div class="streak-label">Focus Sessions</div>
+      </div>
+      <div class="streak-divider"></div>
+      <div class="streak-item">
+        <div class="streak-num" id="statTasks">0</div>
+        <div class="streak-label">Tasks Done</div>
+      </div>
+      <div class="streak-divider"></div>
+      <div class="streak-item">
+        <div class="streak-num" id="statEntries">0</div>
+        <div class="streak-label">Journal Entries</div>
+      </div>
+      <div class="streak-divider"></div>
+      <div class="streak-item">
+        <div class="streak-num" id="statMinutes">0</div>
+        <div class="streak-label">Minutes Focused</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>Everything You Need</h2>
+      <p>All your productivity essentials in one clean workspace</p>
+    </div>
+
+    <div class="app-grid">
+      <div class="app-card fade-in" onclick="switchTab('tips')" style="cursor:pointer;">
+        <div class="app-card-icon" style="background:var(--orange-light); color:var(--orange);">💡</div>
+        <h3>Tips & Apps</h3>
+        <p>Discover helpful tips and useful apps to enhance your productivity and mindfulness practice.</p>
+      </div>
+      <div class="app-card fade-in" onclick="switchTab('timer')" style="cursor:pointer;">
+        <div class="app-card-icon" style="background:var(--red-light); color:var(--red);">⏱</div>
+        <h3>Pomodoro Timer</h3>
+        <p>Focused 25-minute work sessions with built-in breaks. The classic technique, beautifully designed.</p>
+      </div>
+      <div class="app-card fade-in" onclick="switchTab('tasks')" style="cursor:pointer;">
+        <div class="app-card-icon" style="background:var(--green-light); color:var(--green);">📅</div>
+        <h3>Tasks & Calendar</h3>
+        <p>Manage tasks with due dates and times, then see them visualized on a full calendar view.</p>
+      </div>
+      <div class="app-card fade-in" onclick="switchTab('journal')" style="cursor:pointer;">
+        <div class="app-card-icon" style="background:var(--purple-light); color:var(--purple);">✎</div>
+        <h3>Daily Journal</h3>
+        <p>Reflect on your day, track your mood, and build self-awareness through writing.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== TIPS & APPS TAB ==================== -->
+  <div class="tab-content" id="tab-tips">
+    <div class="section-header">
+      <h2>Productivity Tips & Recommended Apps</h2>
+      <p>Proven techniques and the best tools to support your workflow</p>
+    </div>
+
+    <div class="section-header" style="margin-top:20px;">
+      <h2>Techniques That Work</h2>
+      <p>Battle-tested strategies for getting more done, mindfully</p>
+    </div>
+
+    <div class="technique-list">
+      <div class="technique-item fade-in">
+        <div class="technique-num">1</div>
+        <div>
+          <h3>Pomodoro Technique</h3>
+          <p>Work in focused 25-minute intervals with 5-minute breaks. After four rounds, take a longer 15–30 minute break. This rhythm keeps your mind sharp and prevents burnout.</p>
+        </div>
+      </div>
+      <div class="technique-item fade-in">
+        <div class="technique-num">2</div>
+        <div>
+          <h3>Time Blocking</h3>
+          <p>Assign specific time slots in your calendar for specific tasks. Instead of a vague to-do list, you commit blocks of time to deep work, meetings, and rest.</p>
+        </div>
+      </div>
+      <div class="technique-item fade-in">
+        <div class="technique-num">3</div>
+        <div>
+          <h3>Two-Minute Rule</h3>
+          <p>If a task takes less than two minutes, do it right now. This prevents small tasks from piling up and cluttering your mental space.</p>
+        </div>
+      </div>
+      <div class="technique-item fade-in">
+        <div class="technique-num">4</div>
+        <div>
+          <h3>M.I.T.</h3>
+          <p>Tackle your hardest, <i>most important task</i> first thing in the morning when your willpower is strongest. Everything after feels easier by comparison.</p>
+        </div>
+      </div>
+      <div class="technique-item fade-in">
+        <div class="technique-num">5</div>
+        <div>
+          <h3>Daily Journaling & Reflection</h3>
+          <p>Spend five minutes each evening writing about what you accomplished, what challenged you, and what you'll improve. Reflection is the engine of Kaizen — continuous improvement.</p>
+        </div>
+      </div>
+      <div class="technique-item fade-in">
+        <div class="technique-num">6</div>
+        <div>
+          <h3>Mindful Breaks</h3>
+          <p>Use your breaks intentionally — step away from screens, take deep breaths, stretch, or walk. Productivity without recovery leads to diminishing returns.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>Recommended Apps</h2>
+      <p>Tools that complement your productivity journey</p>
+    </div>
+
+    <div class="app-grid">
+      <div class="app-card fade-in">
+        <div class="app-card-icon" style="background:var(--accent-light); color:var(--accent);">⏳</div>
+        <h3>TickTick</h3>
+        <p>A all-in-one task manager with built-in Pomodoro timer, habit tracker, and calendar integration. Great for people who want everything in one app.</p>
+        <span class="tag tag-freemium">Freemium</span>
+      </div>
+      <div class="app-card fade-in">
+        <div class="app-card-icon" style="background:var(--green-light); color:var(--green);">✓</div>
+        <h3>Google Tasks</h3>
+        <p>A minimalist task manager that integrates seamlessly with Gmail and Google Calendar. Perfect if you're already in the Google ecosystem.</p>
+        <span class="tag tag-free">Free</span>
+      </div>
+      <div class="app-card fade-in">
+        <div class="app-card-icon" style="background:var(--orange-light); color:var(--orange);">🔔</div>
+        <h3>Apple Reminders</h3>
+        <p>Built right into iPhone, iPad, and Mac. Supports smart lists, tags, location-based reminders, and natural language input. Surprisingly powerful for a built-in app.</p>
+        <span class="tag tag-builtin">Built-in</span>
+      </div>
+      <div class="app-card fade-in">
+        <div class="app-card-icon" style="background:var(--purple-light); color:var(--purple);">📓</div>
+        <h3>iPhone Journal App</h3>
+        <p>Apple's native journaling app uses on-device intelligence to suggest moments worth writing about — photos, workouts, locations. A frictionless way to build a journaling habit.</p>
+        <span class="tag tag-builtin">Built-in</span>
+      </div>
+      <div class="app-card fade-in">
+        <div class="app-card-icon" style="background:var(--red-light); color:var(--red);">🍅</div>
+        <h3>Focus Keeper</h3>
+        <p>A beautifully designed Pomodoro timer with detailed productivity charts and customizable intervals. Helps you visualize your focus habits over time.</p>
+        <span class="tag tag-freemium">Freemium</span>
+      </div>
+      <div class="app-card fade-in">
+        <div class="app-card-icon" style="background:var(--green-light); color:var(--green);">📝</div>
+        <h3>Notion</h3>
+        <p>An all-in-one workspace for notes, databases, wikis, and project management. Highly customizable — build your own productivity system from scratch.</p>
+        <span class="tag tag-freemium">Freemium</span>
+      </div>
+      <div class="app-card fade-in">
+        <div class="app-card-icon" style="background:var(--green-light); color:var(--green);">🌲</div>
+        <h3>Forest</h3>
+        <p>A unique focus app that helps you stay off your phone and stay productive by growing virtual trees as you work. The more focused you are, the more your forest grows.</p>
+        <span class="tag tag-freemium">Freemium</span>
+      </div>
+      <div class="app-card fade-in">
+        <div class="app-card-icon" style="background:var(--purple-light); color:var(--purple);">🤖</div>
+        <h3>Claude</h3>
+        <p>Claude is an AI assistant designed for reliable, thoughtful support with writing, planning, research, and creative problem solving. It helps you stay productive with context-aware responses.</p>
+        <span class="tag tag-freemium">Freemium</span>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>Quick Productivity Tips</h2>
+      <p>Small shifts that make a big difference</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card fade-in">
+        <h3>🌅 Win Your Morning</h3>
+        <p>Avoid checking your phone for the first 30 minutes after waking. Use that time for journaling, planning, or a mindful routine to set a calm and intentional tone for your day.</p>
+      </div>
+      <div class="tip-card fade-in">
+        <h3>🎯 Prioritize Tasks</h3>
+        <p>Each day, identify your top three tasks. Everything else is secondary. Trying to do everything means nothing gets the attention it deserves.</p>
+      </div>
+      <div class="tip-card fade-in">
+        <h3>📵 Group Your Distractions</h3>
+        <p>Designate specific times to check social media, email, and messages. Constant switching destroys deep focus and wastes more time than you think.</p>
+      </div>
+      <div class="tip-card fade-in">
+        <h3>🧘 Practice Mindfulness</h3>
+        <p>Between tasks, take three deep breaths, look afar. This small reset clears mental fog from the previous task and helps you bring full attention to the next.</p>
+      </div>
+      <div class="tip-card fade-in">
+        <h3>📊 Review Weekly</h3>
+        <p>Every Sunday, spend 20 minutes reviewing what you accomplished, what fell through the cracks, and what to focus on next week. Continuous reflection is the heart of Kaizen.</p>
+      </div>
+      <div class="tip-card fade-in">
+        <h3>💤 Sleep More</h3>
+        <p>No productivity system can compensate for poor sleep. Set a consistent bedtime, avoid screens before bed, and treat rest as a non-negotiable part of your routine.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== POMODORO TAB ==================== -->
+  <div class="tab-content" id="tab-timer">
+    <div class="section-header">
+      <h2>Pomodoro Timer</h2>
+      <p>Stay focused with short work sessions and mindful breaks</p>
+    </div>
+
+    <div class="pomo-container fade-in">
+      <div class="pomo-modes">
+        <button class="pomo-mode-btn active" onclick="setPomoMode(25,'Focus',this)">Focus</button>
+        <button class="pomo-mode-btn" onclick="setPomoMode(5,'Short Break',this)">Short Break</button>
+        <button class="pomo-mode-btn" onclick="setPomoMode(15,'Long Break',this)">Long Break</button>
+      </div>
+      <div class="pomo-display" id="pomoDisplay">25:00</div>
+      <div class="pomo-controls">
+        <button class="pomo-btn pomo-btn-start" id="pomoStartBtn" onclick="togglePomo()">Start</button>
+        <button class="pomo-btn pomo-btn-reset" onclick="resetPomo()">Reset</button>
+      </div>
+      <div class="pomo-session-count">Sessions completed today: <strong id="pomoSessions">0</strong></div>
+    </div>
+
+  </div>
+
+  <!-- ==================== TASKS TAB ==================== -->
+  <div class="tab-content" id="tab-tasks">
+    <div class="section-header">
+      <h2>Tasks & Calendar</h2>
+      <p>Organize your to-dos with due dates and priorities. Then see them track on your calendar.</p>
+    </div>
+
+    <div class="task-container fade-in">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
+        <h3 style="margin-bottom:0;">📋 My Tasks</h3>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Sort by:</span>
+          <button class="sort-btn active" onclick="setSortMode('added',this)">Added</button>
+          <button class="sort-btn" onclick="setSortMode('date',this)">Date</button>
+          <button class="sort-btn" onclick="setSortMode('priority',this)">Priority</button>
+          <button class="sort-btn" onclick="setSortMode('alpha',this)">A–Z</button>
+        </div>
+      </div>
+      <div class="task-input-grid">
+        <input type="text" id="taskInput" placeholder="What needs to get done?" onkeydown="if(event.key==='Enter')addTask()">
+        <select id="taskPriority">
+          <option value="low">Low Priority</option>
+          <option value="med" selected>Medium Priority</option>
+          <option value="high">High Priority</option>
+        </select>
+        <input type="date" id="taskDueDate">
+        <input type="time" id="taskDueTime">
+        <button class="task-add-btn" onclick="addTask()">Add Task</button>
+      </div>
+      <ul class="task-list" id="taskList"></ul>
+    </div>
+
+    <!-- Calendar section -->
+    <div class="calendar-container fade-in">
+      <h3>📅 Task Calendar</h3>
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+        <span class="cal-month-year" id="calMonthYear"></span>
+        <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <!-- Selected day tasks -->
+      <div id="calDayDetail" style="display:none; margin-top:20px; padding-top:20px; border-top:1px solid var(--border);">
+        <h4 id="calDayDetailTitle" style="font-size:0.95rem; font-weight:600; margin-bottom:12px; color:var(--text-secondary);"></h4>
+        <ul id="calDayDetailList" style="list-style:none;"></ul>
+      </div>
+    </div>
+
+    <!-- Google Calendar Sync section -->
+    <div class="calendar-container fade-in" style="margin-bottom:50px;">
+      <h3>🔗 Calendar Sync</h3>
+      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;">Paste a public Google Calendar (or other iCal feed) URL to overlay events on your calendar. The calendar must be set to public in Google Calendar settings.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="url" id="calSyncUrl" placeholder="https://calendar.google.com/calendar/ical/…/public/basic.ics"
+          style="flex:1; min-width:240px; padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-tertiary); color:var(--text-primary); font-size:0.9rem; font-family:'Inter',sans-serif; outline:none;">
+        <button onclick="syncExternalCalendar()" class="task-add-btn">Sync Calendar</button>
+        <button onclick="clearExternalCalendar()" style="padding:12px 18px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-tertiary); color:var(--text-secondary); font-size:0.9rem; cursor:pointer;">Clear</button>
+      </div>
+      <div id="calSyncStatus" style="margin-top:12px; font-size:0.83rem; color:var(--text-muted);"></div>
+      <div id="calSyncEvents" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JOURNAL TAB ==================== -->
+  <div class="tab-content" id="tab-journal">
+    <div class="section-header">
+      <h2>Daily Journal</h2>
+      <p>Reflect, process, and grow — one entry at a time</p>
+    </div>
+
+    <div class="journal-container fade-in">
+      <h3>✎ Today's Entry</h3>
+      <p class="journal-subtitle">Take a moment to check in with yourself.</p>
+      <div class="journal-date" id="journalDate"></div>
+      <div class="journal-prompts">
+        <button class="journal-prompt-btn" onclick="insertPrompt('What am I grateful for today?')">Gratitude</button>
+        <button class="journal-prompt-btn" onclick="insertPrompt('What did I accomplish today?')">Wins</button>
+        <button class="journal-prompt-btn" onclick="insertPrompt('What challenged me today and how did I handle it?')">Challenges</button>
+        <button class="journal-prompt-btn" onclick="insertPrompt('What is one thing I can improve tomorrow?')">Growth</button>
+        <button class="journal-prompt-btn" onclick="insertPrompt('How am I feeling right now, and why?')">Feelings</button>
+      </div>
+      <textarea class="journal-textarea" id="journalText" placeholder="Start writing your thoughts here..." oninput="updateCharCount()"></textarea>
+      <div class="journal-mood">
+        <span>Mood:</span>
+        <button class="mood-btn" onclick="selectMood(this,'😊')">😊</button>
+        <button class="mood-btn" onclick="selectMood(this,'😌')">😌</button>
+        <button class="mood-btn" onclick="selectMood(this,'😐')">😐</button>
+        <button class="mood-btn" onclick="selectMood(this,'😔')">😔</button>
+        <button class="mood-btn" onclick="selectMood(this,'😤')">😤</button>
+      </div>
+      <div class="journal-actions">
+        <span class="journal-char-count" id="charCount">0 characters</span>
+        <button class="journal-save-btn" onclick="saveJournalEntry()">Save Entry</button>
+      </div>
+
+      <div class="journal-entries" id="journalEntries">
+        <h4>Past Entries</h4>
+      </div>
+    </div>
+
+  </div>
+
+
+
+</main>
+
+<!-- ===== NEWSLETTER (always visible at bottom) ===== -->
+<div style="max-width:1200px; margin:0 auto; padding:0 32px 50px;">
+  <div class="newsletter" id="newsletterSection">
+    <h2>Get Weekly Productivity Tips</h2>
+    <p>Join the SimplyZen newsletter — weekly advice on focus, mindfulness, and productivity, delivered every Monday.</p>
+    <form class="newsletter-form" id="newsletterForm" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Enter your email address" required id="newsletterEmail">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="newsletter-success" id="newsletterSuccess">You're in! Welcome to the SimplyZen community. 🎉</div>
+  </div>
+</div>
+
+<footer>
+  <p style="margin-top:12px;">SimplyZen — Built for productive, mindful living.</p>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== THEME TOGGLE =====
+  const themeToggle = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('mindflow-theme');
+  if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+
+  themeToggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('mindflow-theme', 'light');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('mindflow-theme', 'dark');
+    }
+  });
+
+  // ===== MOBILE MENU =====
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const navTabs = document.getElementById('navTabs');
+  mobileMenuBtn.addEventListener('click', () => {
+    navTabs.classList.toggle('open');
+  });
+
+  // ===== TAB SWITCHING =====
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    document.querySelectorAll('.nav-tabs li a').forEach(a => a.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    document.querySelector(`.nav-tabs li a[data-tab="${tabName}"]`).classList.add('active');
+    navTabs.classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-tabs li a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab(link.getAttribute('data-tab'));
+    });
+  });
+
+  // ===== TOAST =====
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // ===== STATS =====
+  function loadStats() {
+    const stats = JSON.parse(localStorage.getItem('mindflow-stats') || '{"sessions":0,"tasks":0,"entries":0,"minutes":0}');
+    document.getElementById('statSessions').textContent = stats.sessions;
+    document.getElementById('statTasks').textContent = stats.tasks;
+    document.getElementById('statEntries').textContent = stats.entries;
+    document.getElementById('statMinutes').textContent = stats.minutes;
+  }
+  function updateStat(key, increment) {
+    const stats = JSON.parse(localStorage.getItem('mindflow-stats') || '{"sessions":0,"tasks":0,"entries":0,"minutes":0}');
+    stats[key] = (stats[key] || 0) + increment;
+    localStorage.setItem('mindflow-stats', JSON.stringify(stats));
+    loadStats();
+  }
+
+  function syncJournalEntriesStat() {
+    const entries = JSON.parse(localStorage.getItem('mindflow-journal') || '[]');
+    const stats = JSON.parse(localStorage.getItem('mindflow-stats') || '{"sessions":0,"tasks":0,"entries":0,"minutes":0}');
+    stats.entries = entries.length;
+    localStorage.setItem('mindflow-stats', JSON.stringify(stats));
+    loadStats();
+  }
+
+  loadStats();
+
+  // ===== POMODORO TIMER =====
+  let pomoTime = 25 * 60;
+  let pomoMax = 25 * 60;
+  let pomoInterval = null;
+  let pomoRunning = false;
+  let pomoLabel = 'Focus';
+  let pomoSessionCount = parseInt(localStorage.getItem('mindflow-pomo-sessions') || '0');
+  document.getElementById('pomoSessions').textContent = pomoSessionCount;
+
+  function updatePomoDisplay() {
+    const m = Math.floor(pomoTime / 60).toString().padStart(2, '0');
+    const s = (pomoTime % 60).toString().padStart(2, '0');
+    document.getElementById('pomoDisplay').textContent = m + ':' + s;
+  }
+
+  function setPomoMode(minutes, label, btn) {
+    clearInterval(pomoInterval);
+    pomoRunning = false;
+    pomoTime = minutes * 60;
+    pomoMax = minutes * 60;
+    pomoLabel = label;
+    document.getElementById('pomoStartBtn').textContent = 'Start';
+    document.querySelectorAll('.pomo-mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    updatePomoDisplay();
+  }
+
+  function togglePomo() {
+    if (pomoRunning) {
+      clearInterval(pomoInterval);
+      pomoRunning = false;
+      document.getElementById('pomoStartBtn').textContent = 'Resume';
+    } else {
+      pomoRunning = true;
+      document.getElementById('pomoStartBtn').textContent = 'Pause';
+      pomoInterval = setInterval(() => {
+        pomoTime--;
+        updatePomoDisplay();
+        if (pomoTime <= 0) {
+          clearInterval(pomoInterval);
+          pomoRunning = false;
+          document.getElementById('pomoStartBtn').textContent = 'Start';
+          if (pomoLabel === 'Focus') {
+            pomoSessionCount++;
+            localStorage.setItem('mindflow-pomo-sessions', pomoSessionCount);
+            document.getElementById('pomoSessions').textContent = pomoSessionCount;
+            updateStat('sessions', 1);
+            updateStat('minutes', Math.round(pomoMax / 60));
+            showToast('🎉 Focus session complete! Time for a break.');
+          } else {
+            showToast('Break over — ready to focus again?');
+          }
+          pomoTime = pomoMax;
+          updatePomoDisplay();
+        }
+      }, 1000);
+    }
+  }
+
+  function resetPomo() {
+    clearInterval(pomoInterval);
+    pomoRunning = false;
+    pomoTime = pomoMax;
+    document.getElementById('pomoStartBtn').textContent = 'Start';
+    updatePomoDisplay();
+  }
+
+  // ===== TASK MANAGER =====
+  let tasks = JSON.parse(localStorage.getItem('mindflow-tasks') || '[]');
+  let taskSortMode = localStorage.getItem('mindflow-task-sort') || 'added';
+
+  function setSortMode(mode, btn) {
+    taskSortMode = mode;
+    localStorage.setItem('mindflow-task-sort', mode);
+    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTasks();
+  }
+
+  function getSortedTasks() {
+    const priorityOrder = { high: 0, med: 1, low: 2 };
+    const copy = [...tasks.map((t, i) => ({ ...t, _origIdx: i }))];
+    if (taskSortMode === 'date') {
+      return copy.sort((a, b) => {
+        const da = a.dueDate ? new Date(a.dueDate + (a.dueTime ? 'T' + a.dueTime : '')) : new Date('9999-12-31');
+        const db = b.dueDate ? new Date(b.dueDate + (b.dueTime ? 'T' + b.dueTime : '')) : new Date('9999-12-31');
+        return da - db;
+      });
+    } else if (taskSortMode === 'priority') {
+      return copy.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+    } else if (taskSortMode === 'alpha') {
+      return copy.sort((a, b) => a.text.localeCompare(b.text));
+    }
+    return copy; // 'added' = original order
+  }
+
+  function getDueLabelAndClass(task) {
+    if (!task.dueDate) return null;
+    const now = new Date();
+    const due = new Date(task.dueDate + (task.dueTime ? 'T' + task.dueTime : 'T23:59'));
+    const todayStr = now.toISOString().split('T')[0];
+    const timeStr = task.dueTime ? ` at ${formatTime12(task.dueTime)}` : '';
+    if (task.dueDate < todayStr) return { label: `⚠ Overdue — ${formatDate(task.dueDate)}${timeStr}`, cls: 'overdue' };
+    if (task.dueDate === todayStr) return { label: `Today${timeStr}`, cls: 'today' };
+    return { label: formatDate(task.dueDate) + timeStr, cls: '' };
+  }
+
+  function formatDate(dateStr) {
+    const d = new Date(dateStr + 'T12:00');
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function formatTime12(timeStr) {
+    const [h, m] = timeStr.split(':').map(Number);
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    return `${h % 12 || 12}:${m.toString().padStart(2, '0')} ${ampm}`;
+  }
+
+  function renderTasks() {
+    const list = document.getElementById('taskList');
+    list.innerHTML = '';
+    const sorted = getSortedTasks();
+    sorted.forEach((task) => {
+      const i = task._origIdx;
+      const due = getDueLabelAndClass(task);
+      const dueHtml = due ? `<span class="task-due ${due.cls}">📅 ${due.label}</span>` : '';
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <div class="task-check ${task.done ? 'checked' : ''}" onclick="toggleTask(${i})">${task.done ? '✓' : ''}</div>
+        <div style="flex:1; min-width:0;">
+          <span class="task-text ${task.done ? 'done' : ''}">${escapeHtml(task.text)}</span>
+          ${dueHtml ? `<div>${dueHtml}</div>` : ''}
+        </div>
+        <span class="task-priority priority-${task.priority}">${task.priority}</span>
+        <button class="task-delete" onclick="deleteTask(${i})">✕</button>
+      `;
+      list.appendChild(li);
+    });
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function addTask() {
+    const input = document.getElementById('taskInput');
+    const priority = document.getElementById('taskPriority').value;
+    const dueDate = document.getElementById('taskDueDate').value;
+    const dueTime = document.getElementById('taskDueTime').value;
+    const text = input.value.trim();
+    if (!text) return;
+    tasks.unshift({ text, priority, dueDate, dueTime, done: false });
+    localStorage.setItem('mindflow-tasks', JSON.stringify(tasks));
+    input.value = '';
+    document.getElementById('taskDueDate').value = '';
+    document.getElementById('taskDueTime').value = '';
+    renderTasks();
+    renderCalendar();
+    showToast('Task added!');
+  }
+
+  function toggleTask(i) {
+    tasks[i].done = !tasks[i].done;
+    if (tasks[i].done) updateStat('tasks', 1);
+    localStorage.setItem('mindflow-tasks', JSON.stringify(tasks));
+    renderTasks();
+  }
+
+  function deleteTask(i) {
+    tasks.splice(i, 1);
+    localStorage.setItem('mindflow-tasks', JSON.stringify(tasks));
+    renderTasks();
+    renderCalendar();
+  }
+
+  // restore active sort button
+  document.querySelectorAll('.sort-btn').forEach(btn => {
+    const onclick = btn.getAttribute('onclick') || '';
+    const match = onclick.match(/'([^']+)'/);
+    if (match && match[1] === taskSortMode) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+
+  renderTasks();
+
+  // ===== JOURNAL =====
+  let journalMood = '';
+  let journalEntriesData = JSON.parse(localStorage.getItem('mindflow-journal') || '[]');
+
+  function setJournalDate() {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('journalDate').textContent = now.toLocaleDateString('en-US', options);
+  }
+  setJournalDate();
+
+  function insertPrompt(prompt) {
+    const ta = document.getElementById('journalText');
+    ta.value = ta.value ? ta.value + '\n\n' + prompt + '\n' : prompt + '\n';
+    ta.focus();
+    updateCharCount();
+  }
+
+  function updateCharCount() {
+    document.getElementById('charCount').textContent = document.getElementById('journalText').value.length + ' characters';
+  }
+
+  function selectMood(btn, mood) {
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    journalMood = mood;
+  }
+
+  function saveJournalEntry() {
+    const text = document.getElementById('journalText').value.trim();
+    if (!text) { showToast('Write something before saving!'); return; }
+    const entry = {
+      date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+      text,
+      mood: journalMood || '😊'
+    };
+    journalEntriesData.unshift(entry);
+    localStorage.setItem('mindflow-journal', JSON.stringify(journalEntriesData));
+    document.getElementById('journalText').value = '';
+    journalMood = '';
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+    updateCharCount();
+    syncJournalEntriesStat();
+    renderJournalEntries();
+    showToast('Journal entry saved!');
+  }
+
+  function renderJournalEntries() {
+    const container = document.getElementById('journalEntries');
+    let html = '<h4>Past Entries</h4>';
+    if (journalEntriesData.length === 0) {
+      html += '<p style="color:var(--text-muted); font-size:0.88rem;">No entries yet. Start writing!</p>';
+    }
+    journalEntriesData.forEach((entry, i) => {
+      html += `
+        <div class="journal-entry-card">
+          <div class="journal-entry-header">
+            <span class="journal-entry-date">${entry.date}</span>
+            <span class="journal-entry-mood">${entry.mood}</span>
+          </div>
+          <p class="journal-entry-text">${escapeHtml(entry.text).substring(0, 300)}${entry.text.length > 300 ? '...' : ''}</p>
+          <button class="journal-entry-delete" onclick="deleteJournalEntry(${i})">Delete</button>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  function deleteJournalEntry(i) {
+    journalEntriesData.splice(i, 1);
+    localStorage.setItem('mindflow-journal', JSON.stringify(journalEntriesData));
+    syncJournalEntriesStat();
+    renderJournalEntries();
+  }
+
+  renderJournalEntries();
+  syncJournalEntriesStat();
+
+  // ===== CALENDAR =====
+  let calDate = new Date();
+  let selectedCalDay = null;
+  let externalEvents = JSON.parse(localStorage.getItem('mindflow-ext-events') || '[]');
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function getTasksForDate(dateStr) {
+    return tasks.filter(t => t.dueDate === dateStr);
+  }
+
+  function getExtEventsForDate(dateStr) {
+    return externalEvents.filter(e => e.date === dateStr);
+  }
+
+  function renderCalendar() {
+    const year = calDate.getFullYear();
+    const month = calDate.getMonth();
+    document.getElementById('calMonthYear').textContent = monthNames[month] + ' ' + year;
+
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+
+    dayNames.forEach(d => {
+      const div = document.createElement('div');
+      div.className = 'cal-day-header';
+      div.textContent = d;
+      grid.appendChild(div);
+    });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const daysInPrev = new Date(year, month, 0).getDate();
+    const today = new Date();
+
+    for (let i = firstDay - 1; i >= 0; i--) {
+      const div = document.createElement('div');
+      div.className = 'cal-day other-month';
+      div.textContent = daysInPrev - i;
+      grid.appendChild(div);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const div = document.createElement('div');
+      div.className = 'cal-day';
+      div.style.flexDirection = 'column';
+      div.style.gap = '2px';
+      if (d === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+        div.classList.add('today');
+      }
+      if (selectedCalDay === dateStr) div.classList.add('has-event');
+
+      const dayTasks = getTasksForDate(dateStr);
+      const dayExtEvents = getExtEventsForDate(dateStr);
+
+      const numSpan = document.createElement('span');
+      numSpan.textContent = d;
+      div.appendChild(numSpan);
+
+      if (dayTasks.length > 0 || dayExtEvents.length > 0) {
+        const dotsDiv = document.createElement('div');
+        dotsDiv.className = 'task-dots';
+        dayTasks.forEach(t => {
+          const dot = document.createElement('span');
+          dot.className = `task-dot task-dot-${t.priority}`;
+          dotsDiv.appendChild(dot);
+        });
+        dayExtEvents.forEach(() => {
+          const dot = document.createElement('span');
+          dot.className = 'task-dot';
+          dot.style.background = 'var(--accent)';
+          dotsDiv.appendChild(dot);
+        });
+        div.appendChild(dotsDiv);
+      }
+
+      div.addEventListener('click', () => showCalDayDetail(dateStr, d));
+      grid.appendChild(div);
+    }
+
+    const totalCells = firstDay + daysInMonth;
+    const remaining = (7 - (totalCells % 7)) % 7;
+    for (let i = 1; i <= remaining; i++) {
+      const div = document.createElement('div');
+      div.className = 'cal-day other-month';
+      div.textContent = i;
+      grid.appendChild(div);
+    }
+
+    if (selectedCalDay) showCalDayDetail(selectedCalDay);
+  }
+
+  function showCalDayDetail(dateStr, dayNum) {
+    selectedCalDay = dateStr;
+    const detail = document.getElementById('calDayDetail');
+    const title = document.getElementById('calDayDetailTitle');
+    const list = document.getElementById('calDayDetailList');
+    const dayTasks = getTasksForDate(dateStr);
+    const dayExtEvents = getExtEventsForDate(dateStr);
+
+    if (dayTasks.length === 0 && dayExtEvents.length === 0) {
+      detail.style.display = 'none';
+      return;
+    }
+
+    const d = new Date(dateStr + 'T12:00');
+    title.textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    list.innerHTML = '';
+
+    dayTasks.forEach(t => {
+      const li = document.createElement('li');
+      const timeStr = t.dueTime ? ` · ${formatTime12(t.dueTime)}` : '';
+      li.innerHTML = `
+        <span class="task-priority priority-${t.priority}" style="font-size:0.65rem;">${t.priority}</span>
+        <span style="${t.done ? 'text-decoration:line-through;color:var(--text-muted)' : ''}">${escapeHtml(t.text)}</span>
+        <span style="margin-left:auto; font-size:0.78rem; color:var(--text-muted);">${timeStr}</span>
+      `;
+      list.appendChild(li);
+    });
+
+    dayExtEvents.forEach(e => {
+      const li = document.createElement('li');
+      li.style.background = 'var(--accent-light)';
+      li.innerHTML = `<span style="color:var(--accent);">📆</span> <span>${escapeHtml(e.title)}</span>${e.time ? `<span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">${e.time}</span>` : ''}`;
+      list.appendChild(li);
+    });
+
+    detail.style.display = 'block';
+  }
+
+  function changeMonth(delta) {
+    calDate.setMonth(calDate.getMonth() + delta);
+    selectedCalDay = null;
+    document.getElementById('calDayDetail').style.display = 'none';
+    renderCalendar();
+  }
+
+  // ===== EXTERNAL CALENDAR SYNC =====
+  function syncExternalCalendar() {
+    const url = document.getElementById('calSyncUrl').value.trim();
+    if (!url) { showToast('Please enter a calendar URL.'); return; }
+    const status = document.getElementById('calSyncStatus');
+    const eventsDiv = document.getElementById('calSyncEvents');
+    status.textContent = 'Fetching calendar…';
+    eventsDiv.innerHTML = '';
+
+    // Use a CORS proxy to fetch iCal
+    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+    fetch(proxyUrl)
+      .then(r => { if (!r.ok) throw new Error('Network error'); return r.text(); })
+      .then(ical => {
+        const events = parseIcal(ical);
+        externalEvents = events;
+        localStorage.setItem('mindflow-ext-events', JSON.stringify(events));
+        localStorage.setItem('mindflow-cal-url', url);
+        status.textContent = `✓ Synced ${events.length} events.`;
+        renderCalendar();
+        if (events.length > 0) {
+          eventsDiv.innerHTML = '<p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">Upcoming events:</p>' +
+            events.slice(0, 5).map(e => `<div class="sync-event-item">📆 <strong>${escapeHtml(e.title)}</strong> — ${e.date}${e.time ? ' ' + e.time : ''}</div>`).join('');
+        }
+        showToast(`Synced ${events.length} calendar events!`);
+      })
+      .catch(err => {
+        status.textContent = '⚠ Could not fetch calendar. Make sure it is a public iCal URL and CORS is allowed.';
+        showToast('Sync failed — check the URL.');
+      });
+  }
+
+  function clearExternalCalendar() {
+    externalEvents = [];
+    localStorage.removeItem('mindflow-ext-events');
+    localStorage.removeItem('mindflow-cal-url');
+    document.getElementById('calSyncUrl').value = '';
+    document.getElementById('calSyncStatus').textContent = 'Calendar cleared.';
+    document.getElementById('calSyncEvents').innerHTML = '';
+    renderCalendar();
+    showToast('External calendar cleared.');
+  }
+
+  function parseIcal(ical) {
+    const events = [];
+    const lines = ical.replace(/\r\n /g, '').replace(/\r\n/g, '\n').split('\n');
+    let inEvent = false, cur = {};
+    lines.forEach(line => {
+      if (line === 'BEGIN:VEVENT') { inEvent = true; cur = {}; }
+      else if (line === 'END:VEVENT') {
+        if (cur.title && cur.date) events.push(cur);
+        inEvent = false;
+      } else if (inEvent) {
+        if (line.startsWith('SUMMARY:')) cur.title = line.replace('SUMMARY:', '').trim();
+        else if (line.match(/^DTSTART/)) {
+          const val = line.replace(/DTSTART[^:]*:/, '').trim();
+          if (val.length >= 8) {
+            const y = val.slice(0,4), m = val.slice(4,6), d = val.slice(6,8);
+            cur.date = `${y}-${m}-${d}`;
+            if (val.length >= 13) {
+              const h = val.slice(9,11), min = val.slice(11,13);
+              cur.time = formatTime12(`${h}:${min}`);
+            }
+          }
+        }
+      }
+    });
+    return events.sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  // Restore saved external calendar URL
+  const savedCalUrl = localStorage.getItem('mindflow-cal-url');
+  if (savedCalUrl) document.getElementById('calSyncUrl').value = savedCalUrl;
+
+  renderCalendar();
+
+  // ===== NEWSLETTER =====
+  function subscribeNewsletter(e) {
+    e.preventDefault();
+    document.getElementById('newsletterForm').style.display = 'none';
+    document.getElementById('newsletterSuccess').style.display = 'block';
+    showToast('Welcome to SimplyZen! 🎉');
+  }
+</script>
+
+</body>
+</html>
